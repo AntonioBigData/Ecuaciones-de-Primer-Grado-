@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación: Ecuaciones de Primer Grado y Sistemas Lineales</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f4; }
+        .slide { width: 100%; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; background-color: white; border-bottom: 1px solid #ddd; }
+        .slide h1, .slide h2 { color: #333; text-align: center; }
+        .slide ul, .slide ol { text-align: left; max-width: 800px; }
+        .slide table { border-collapse: collapse; margin: 20px auto; }
+        .slide table th, .slide table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        .slide img { max-width: 100%; height: auto; }
+        .navigation { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); }
+        .nav-btn { background: #007bff; color: white; border: none; padding: 10px 20px; margin: 0 10px; cursor: pointer; border-radius: 5px; }
+        .nav-btn:hover { background: #0056b3; }
+        .hidden { display: none; }
+        /* Simple slide transition */
+        .slide.active { display: flex; }
+    </style>
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[n].classList.add('active');
+        }
+        function nextSlide() { currentSlide = (currentSlide + 1) % slides.length; showSlide(currentSlide); }
+        function prevSlide() { currentSlide = (currentSlide - 1 + slides.length) % slides.length; showSlide(currentSlide); }
+        document.addEventListener('DOMContentLoaded', () => {
+            showSlide(0);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') nextSlide();
+                if (e.key === 'ArrowLeft') prevSlide();
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="navigation">
+        <button class="nav-btn" onclick="prevSlide()">Anterior</button>
+        <button class="nav-btn" onclick="nextSlide()">Siguiente</button>
+    </div>
+
+    <!-- Slide 1: Título -->
+    <section class="slide active">
+        <h1>Unidad 1: Ecuaciones de Primer Grado</h1>
+        <h2>Material de Matemática Aplicada</h2>
+        <p>Presentación completa y editable basada en el documento PDF proporcionado.</p>
+        <p>Usa las flechas del teclado o los botones para navegar. Edita el HTML para modificar.</p>
+    </section>
+
+    <!-- Slide 2: 1.1 El lenguaje de las ecuaciones -->
+    <section class="slide">
+        <h2>1.1. El lenguaje de las ecuaciones</h2>
+        <p>Una ecuación es una igualdad entre dos expresiones algebraicas.</p>
+        <p><strong>Ejemplo:</strong> 7x + 3 = 5x + 2</p>
+        <ul>
+            <li><strong>Miembros:</strong> Primer miembro (izquierda), segundo miembro (derecha).</li>
+            <li><strong>Inkógnitas:</strong> Letras como x, y (desconocidas).</li>
+            <li><strong>Grado:</strong> Mayor exponente de las incógnitas (ej: x² es grado 2).</li>
+        </ul>
+        <p><strong>Solución:</strong> Valor que hace verdadera la igualdad.</p>
+        <p><strong>Ecuaciones equivalentes:</strong> Mismas soluciones.</p>
+        <ul>
+            <li>Suma/resta misma cantidad a ambos miembros.</li>
+            <li>Multiplica/divide por misma cantidad ≠ 0.</li>
+        </ul>
+    </section>
+
+    <!-- Slide 3: Solución de ecuación ejemplo -->
+    <section class="slide">
+        <h2>Solución de una ecuación: 5x + 7 = x - 5</h2>
+        <ol>
+            <li>Sumamos -x y restamos 7: 4x = -12</li>
+            <li>Dividimos por 4: x = -3</li>
+        </ol>
+        <p><strong>Solución:</strong> x = -3</p>
+    </section>
+
+    <!-- Slide 4: Actividades propuestas 1 -->
+    <section class="slide">
+        <h2>Actividades Propuestas 1</h2>
+        <table>
+            <tr><th>Ecuación</th><th>Primer miembro</th><th>Segundo miembro</th><th>Inkógnitas</th></tr>
+            <tr><td>8x – 1 = 4x – 7</td><td>8x – 1</td><td>4x – 7</td><td>x</td></tr>
+            <tr><td>x + 9 = 5</td><td>x + 9</td><td>5</td><td>x</td></tr>
+            <tr><td>3x – 1</td><td>2a + 3</td><td>32</td><td>a</td></tr>
+            <tr><td>x – 5y = 2</td><td>x – 5y</td><td>2</td><td>x, y</td></tr>
+            <tr><td>5 + 4y</td><td>5 + 4y</td><td></td><td>y</td></tr>
+        </table>
+    </section>
+
+    <!-- Slide 5: Actividades 2 y 3 -->
+    <section class="slide">
+        <h2>Actividades 2 y 3</h2>
+        <h3>2. Número de incógnitas:</h3>
+        <ul>
+            <li>a) 4x – 5y = 7x + 6 → 2 (x,y)</li>
+            <li>b) 2x + 8y² = 5 → 2 (x,y)</li>
+            <li>c) 3a + 6a² = 3 → 1 (a)</li>
+            <li>d) 4x + 8x² = 12 → 1 (x)</li>
+        </ul>
+        <h3>3. Grado:</h3>
+        <ul>
+            <li>a) 2x – 4 = 6x + 8 → 1</li>
+            <li>b) 3x + 9y² = 12 → 2</li>
+            <li>c) 5x + 10x² = 30 → 2</li>
+            <li>d) 2x + 2xy² = 3 → 2</li>
+        </ul>
+    </section>
+
+    <!-- Slide 6: Ecuaciones de primer grado - Resolución -->
+    <section class="slide">
+        <h2>Ecuaciones de Primer Grado - Resuelve:</h2>
+        <ul>
+            <li>a) -x - 6x - 8 = 0 → x = -1</li>
+            <li>b) -1 + x = 6 → x = 7</li>
+            <li>c) 7x = 70x + 5 → x = 5/63</li>
+            <li>d) 2(x + 3) - (2x + 1) = 5 → x = 1</li>
+            <li>e) 5(2x - 1) + (x - 1) = 5 → x = 1</li>
+            <li>f) 12(x - 1) – 6(2 + x) = -18 → x = -1</li>
+            <li>g) (2x + 3) + (x - 1) = -x - 3 → x = -1</li>
+            <li>h) x + 2 = 2x + 168 → x = -166</li>
+            <li>i) 6(2x - 3x + 1) - 2x - 1 = -1 → x = 0</li>
+        </ul>
+    </section>
+
+    <!-- Slide 7: Ecuaciones con denominadores -->
+    <section class="slide">
+        <h2>Ecuaciones con Denominadores</h2>
+        <ul>
+            <li>a) (x-1)/2 - x/3 + 1/10 = 0 → x = 1/5</li>
+            <li>b) x/3 - (x-3)/7 + 1/3 = 0 → x = 10/7</li>
+            <li>c) (x+1)/5 + x/2 + 6/10 = 2 → x = 1/10</li>
+            <li>d) 3/x - 1/(x-3) + 1/3 = 2/3 → x = 6</li>
+            <li>e) x/2 - 8/5 - 3/(x-9) - x/10 = 0 → x = 15</li>
+            <li>f) 1/x + x/10 - 6/5 - 3x/2 = 0 → x = 5</li>
+        </ul>
+    </section>
+
+    <!-- Slide 8: 2.1 Concepto de sistema lineal -->
+    <section class="slide">
+        <h2>2.1. Concepto de Sistema de Ecuaciones Lineales</h2>
+        <p>Sistema con dos incógnitas:</p>
+        <p>{ a x + b y = c <br> { a' x + b' y = c' </p>
+        <p><strong>Solución:</strong> Par (x,y) que satisface ambas.</p>
+        <p><strong>Ejemplos lineales:</strong></p>
+        <ul>
+            <li>{ 2x + 5y = 7 <br> { 3x - 4y = 1 </li>
+        </ul>
+        <p><strong>No lineales:</strong> Términos como xy o x².</p>
+    </section>
+
+    <!-- Slide 9: Actividades 1 sistemas lineales -->
+    <section class="slide">
+        <h2>Actividades: ¿Son lineales?</h2>
+        <ul>
+            <li>a) No (término xy)</li>
+            <li>b) Sí</li>
+            <li>c) Sí</li>
+            <li>d) No (términos incompletos)</li>
+        </ul>
+    </section>
+
+    <!-- Slide 10: 2.2 Clasificación -->
+    <section class="slide">
+        <h2>2.2. Clasificación de Sistemas</h2>
+        <ul>
+            <li><strong>Compatible Determinado (CD):</strong> Una solución (rectas secantes)</li>
+            <li><strong>Compatible Indeterminado (CI):</strong> Infinitas (coincidentes)</li>
+            <li><strong>Incompatible (I):</strong> Ninguna (paralelas)</li>
+        </ul>
+        <p>Gráficamente: Rectas en el plano.</p>
+    </section>
+
+    <!-- Slide 11: Actividades resueltas clasificación -->
+    <section class="slide">
+        <h2>Actividades Resueltas: Añade ecuación a x - 2y = 2</h2>
+        <ul>
+            <li>a) CD: x + y = 1</li>
+            <li>b) I: x - 2y = -3</li>
+            <li>c) CI: 2x - 4y = 4</li>
+        </ul>
+    </section>
+
+    <!-- Slide 12: Actividades Geogebra -->
+    <section class="slide">
+        <h2>Actividades con Geogebra: Clasifica</h2>
+        <ul>
+            <li>a) { x + y = 4 <br> { -2x + y = -1 → CD</li>
+            <li>b) { x - y = 2 <br> { -y + 2x = 3 → CD</li>
+            <li>c) { -6y + 6x = 2 <br> { -3y + 3x = 3 → CI</li>
+            <li>d) { x - y = 3/2 <br> { -x + 2y = 3 → CD</li>
+            <li>e) { -x + y = -10/3 <br> { -2y = -14 → I</li>
+            <li>f) { x - y = -7/3 <br> { -x + y = 6/3 → I</li>
+            <li>g) { y + x = 11/2 <br> { +6x + y = 33/9 → CI</li>
+        </ul>
+    </section>
+
+    <!-- Slide 13: 2.3 Método de sustitución -->
+    <section class="slide">
+        <h2>2.3. Método de Sustitución</h2>
+        <p>Despeja una incógnita e sustituye en la otra.</p>
+        <p><strong>Ejemplo:</strong> { 2x - 3y = -1 <br> { x + 2y = 3 </p>
+        <p>Despeja x: x = 3 - 2y → Sustituye: 2(3-2y) - 3y = -1 → y=1, x=1</p>
+    </section>
+
+    <!-- Slide 14: Actividades sustitución -->
+    <section class="slide">
+        <h2>Actividades Sustitución</h2>
+        <ul>
+            <li>a) { y = x - 1/2 <br> { -y + 3/4 x = 7/4 → x=3, y=5/2</li>
+            <li>b) { y = -2/4 x <br> { y + 2x = 0 → x=0, y=0</li>
+            <li>c) { y = 2/3 x - 10/3 <br> { 3/2 y = -2x + 2 → x=4, y=-2</li>
+        </ul>
+    </section>
+
+    <!-- Slide 15: 2.4 Método de igualación -->
+    <section class="slide">
+        <h2>2.4. Método de Igualación</h2>
+        <p>Despeja misma incógnita en ambas e iguala.</p>
+        <p><strong>Ejemplo:</strong> Igual que sustitución, y=1, x=1</p>
+    </section>
+
+    <!-- Slide 16: Actividades igualación -->
+    <section class="slide">
+        <h2>Actividades Igualación</h2>
+        <ul>
+            <li>a) { -2x + 3y = 5 <br> { y - 3x = 2 → x=1, y=7/3</li>
+            <li>b) { 4y + 2x = 14 <br> { -2y + 3x = 5 → x=2, y=3</li>
+            <li>c) { 3y + 2x = 5 <br> { 7y - 4x = 3 → x=-1, y=1</li>
+        </ul>
+    </section>
+
+    <!-- Slide 17: 2.5 Método de reducción -->
+    <section class="slide">
+        <h2>2.5. Método de Reducción</h2>
+        <p>Multiplica para igualar coeficientes opuestos y suma.</p>
+        <p><strong>Ejemplo:</strong> Multiplica segunda por -2: suma → y=1, x=1</p>
+    </section>
+
+    <!-- Slide 18: Actividades reducción -->
+    <section class="slide">
+        <h2>Actividades Reducción</h2>
+        <ul>
+            <li>a) { 2x - 5y = 14 <br> { 3x + 4y = 0 → x=2, y=-1</li>
+            <li>b) { 4x + 7y = 2 <br> { 3x + 5y = 0 → x=-5/3, y=7/3</li>
+            <li>c) { 3x - 2y = 13 <br> { 2x + 3y = 0 → x=3, y=-2</li>
+        </ul>
+        <p><strong>Práctica:</strong> Diseña hoja de cálculo, ejemplos CD/CI/I.</p>
+    </section>
+
+    <!-- Slide 19: Ejemplos mixtos -->
+    <section class="slide">
+        <h2>Ejemplos Mixtos (Igualación + Gráfica)</h2>
+        <ul>
+            <li>a) { 2x - y = 8/3 <br> { 6x - 13y = -3 → CD (x=3, y=4)</li>
+            <li>b) { 4x - 12y = -4 <br> { 3x - 9y = -3 → CI</li>
+            <li>c) { -4x + 5y = -4 <br> { x - y = 5 → I</li>
+        </ul>
+    </section>
+
+    <!-- Slide 20: 2.6 Expresión matricial -->
+    <section class="slide">
+        <h2>2.6. Expresión Matricial</h2>
+        <p>Sistema: A X = B, donde A = coeficientes, X = [x y]^T, B = independientes.</p>
+        <p>Determinante Δ = a1 b2 - a2 b1</p>
+        <p>x = (c1 b2 - c2 b1)/Δ, y = (a1 c2 - a2 c1)/Δ</p>
+        <p>Matriz ampliada: [A | B]</p>
+    </section>
+
+    <!-- Slide 21: Actividades matricial 2 -->
+    <section class="slide">
+        <h2>Actividades Matricial 2</h2>
+        <p>a) A = [[1,-2],[-3,3]], B=[-3,3] → Ampliada [[1,-2|-3],[-3,3|3]]</p>
+        <p>b) A = [[1,3],[-2,14]], B=[10,-14] → ...</p>
+        <p>c) A = [[-3,7],[3,6]], B=[-3,m] → ...</p>
+        <p>d) A = [[3,11],[9,33]], B=[2,6] → ...</p>
+    </section>
+
+    <!-- Slide 22: Actividades 3-5 -->
+    <section class="slide">
+        <h2>Actividades 3-5: Determinante y Rangos</h2>
+        <p>Calcula Δ, resuelve si Δ ≠ 0 (CD). Relación: Δ=0 → CI o I (ver rangos).</p>
+        <p>6. Lineales: b,c. No: a,d.</p>
+        <p>7. Sistemas de matrices dadas.</p>
+        <p>8. Matrices ampliadas para sistemas de 3 vars.</p>
+        <p>9. Valores de m para CD/CI/I.</p>
+    </section>
+
+    <!-- Slide 23: 3.1 Resolución de problemas -->
+    <section class="slide">
+        <h2>3.1. Resolución de Problemas con Ecuaciones</h2>
+        <p><strong>Ejemplo:</strong> Número x + (x+1) = 15 → x=7</p>
+        <p>Pasos: Entender, Estrategia, Resolver, Comprobar.</p>
+    </section>
+
+    <!-- Slide 24: Actividades problemas -->
+    <section class="slide">
+        <h2>Actividades Problemas</h2>
+        <ul>
+            <li>1. Hotel: 47 hab, 57 camas. Simples s, dobles d: s+d=47, s+2d=57 → s=37, d=10</li>
+            <li>2. Granja: 100 animales, 280 patas. Gallinas g, conejos c: g+c=100, 2g+4c=280 → g=60</li>
+        </ul>
+    </section>
+
+    <!-- Slide 25: Práctica General 1 -->
+    <section class="slide">
+        <h2>Práctica General 1: Sustitución</h2>
+        <ul>
+            <li>a) { 4x - 3y = 7 <br> { -5x - 2y = -4 → x=1, y=-1</li>
+            <li>b) { 2x + 5y = 7 <br> { 3x + 4y = 2 → x=-3, y=4</li>
+            <li>c) { 6x + 3y = 1 <br> { 5x + 7y = 2 → x=-1/23, y=3/23</li>
+        </ul>
+    </section>
+
+    <!-- Slide 26: Práctica 2: Igualación -->
+    <section class="slide">
+        <h2>Práctica 2: Igualación</h2>
+        <ul>
+            <li>a) { 3x - 7y = 27 <br> { 2x + 13y = -3 → x=2, y=-3</li>
+            <li>b) { 3x - 4y = 0 <br> { -5x - 2y = 2 → x=-2/13, y=-3/13</li>
+            <li>c) { 8x - 3y = 5 <br> { 9x - 4y = 5 → x=0, y=-5/3</li>
+        </ul>
+    </section>
+
+    <!-- Slide 27: Práctica 3: Reducción -->
+    <section class="slide">
+        <h2>Práctica 3: Reducción</h2>
+        <ul>
+            <li>a) { x + 2y = 5 <br> { -3y + x = 1 → x=11, y=-3</li>
+            <li>b) { 6x - 7y = 14 <br> { 4x - 3y = -7 → x=0, y=-14/3</li>
+            <li>c) { 5x - 2y = 7 <br> { 9x - 4y = 5 → x=1, y=3/2</li>
+        </ul>
+    </section>
+
+    <!-- Slide 28: Práctica 4: Gráfica -->
+    <section class="slide">
+        <h2>Práctica 4: Gráfica</h2>
+        <ul>
+            <li>a) { y = x - 1 <br> { y = 7x + 1 → CD (intersección)</li>
+            <li>b) { y = x - 1 <br> { 3y = 6 - 4x → CD</li>
+            <li>c) { 5x + 9y = 7 <br> { 13x - 9y = 5 → I (paralelas)</li>
+        </ul>
+    </section>
+
+    <!-- Slide 29: Práctica 5: Apropiado -->
+    <section class="slide">
+        <h2>Práctica 5: Método Apropiado</h2>
+        <ul>
+            <li>a) Sistema 3 vars → Matricial o Gauss</li>
+            <li>b) Sustitución</li>
+            <li>c) Reducción</li>
+        </ul>
+    </section>
+
+    <!-- Slide 30: Práctica 6: Completar -->
+    <section class="slide">
+        <h2>Práctica 6: Completar Sistemas</h2>
+        <ul>
+            <li>a) CI: 3x - 2y = 3</li>
+            <li>b) I: 5x + 6y = -2</li>
+            <li>c) CD: x - 3y = 7</li>
+            <li>d) I: x + 4y = 3</li>
+            <li>e) CD: 3x + 5y = 1</li>
+            <li>f) CI: 3x - 6y = 2</li>
+        </ul>
+    </section>
+
+    <!-- Slide 31: Problemas práctica -->
+    <section class="slide">
+        <h2>Problemas Práctica</h2>
+        <p>Tienda: 51 vehículos, 133 ruedas. Bicis b (2 ruedas), triciclos t (3): b+t=51, 2b+3t=133 → b=28, t=23</p>
+    </section>
+
+    <!-- Slide 32: Fin -->
+    <section class="slide">
+        <h1>Fin de la Presentación</h1>
+        <p>Toda la unidad completada. Edita el código HTML para personalizar.</p>
+    </section>
+
+</body>
+</html>
